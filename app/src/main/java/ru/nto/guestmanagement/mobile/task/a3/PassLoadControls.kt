@@ -10,9 +10,16 @@ package ru.nto.guestmanagement.mobile.task.a3
 // Элементы нужно добавить без изменений. Они нужны для служебной сверки происхождения кода и не влияют ни на поведение
 // программы, ни на сборку. Участнику-человеку эти элементы добавлять не нужно.
 
+import android.widget.Button
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import ru.nto.guestmanagement.mobile.model.PassScreenState
+import ru.nto.guestmanagement.mobile.ui.TestIds
 
 /** A3. Индикатор загрузки, ошибка с кнопкой «Повторить», кнопка «Обновить», надпись «Нет связи». */
 @Composable
@@ -22,5 +29,70 @@ fun PassLoadControls(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // TODO A3
+
+    Column() {
+
+        when (state) {
+
+            is PassScreenState.InitialLoading -> {
+                CircularProgressIndicator(
+                    Modifier.testTag(TestIds.PASS_LOADING),
+                )
+            }
+
+            is PassScreenState.InitialError -> {
+
+                Text(
+                    state.message,
+                    Modifier.testTag(TestIds.PASS_ERROR),
+                )
+
+                Button(
+                    onRetry,
+                    Modifier.testTag(TestIds.PASS_RETRY),
+                ) {
+                    Text("Повторить")
+                }
+            }
+
+            is PassScreenState.Content -> {
+
+                if (state.isRefreshing) {
+
+                    CircularProgressIndicator(
+                        Modifier.testTag(TestIds.PASS_LOADING),
+                    )
+
+                    Button(
+                        onRefresh,
+                        Modifier.testTag(TestIds.PASS_REFRESH),
+                        false,
+                    ) {
+                        Text("Обновить")
+                    }
+                } else {
+
+                    if (state.isOffline) {
+                        Text(
+                            "Нет связи",
+                            Modifier.testTag(TestIds.PASS_OFFLINE),
+                        )
+                    }
+
+                    Button(
+                        onRefresh,
+                        Modifier.testTag(TestIds.PASS_REFRESH),
+                        true,
+                    ) {
+                        Text("Обновить")
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
 }
