@@ -72,7 +72,7 @@ private fun validPeriod(
         val startTime = validFrom.format(TIME)
         val endTime = validTo.format(TIME)
 
-        return "Действует $date, $startTime – $endTime"
+        return "Действует $date, $startTime–$endTime"
 
     } else {
         val startDateTime = validFrom.format(DATE_TIME)
@@ -94,9 +94,9 @@ private fun entriesLimit(maxEntries: Int): String {
     val mod10 = maxEntries % 10
     val mod100 = maxEntries % 100
     val word = when {
+        mod100 in 11..14 -> "проходов"
         mod10 == 1 -> "проход"
         mod10 in 2..4 -> "прохода"
-        mod100 in 11..14 -> "проходов"
         else -> "проходов"
     }
 
